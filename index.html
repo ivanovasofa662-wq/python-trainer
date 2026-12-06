@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-theme="dark">
+<html lang="ru" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,225 +7,209 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
 <style>
 :root{
-  --bg:#0b1020; --card:rgba(255,255,255,.045); --card-solid:#151b2e;
-  --text:#e8ecf8; --muted:#9aa3c0; --line:#2a3352;
-  --accent:#7c5cff; --accent2:#22d3ee; --ok:#34d399; --err:#f87171; --warn:#e0c869;
+  --bg:#eef1f7; --card:#ffffff; --text:#1f2430; --muted:#5b6172; --border:#e2e6f0;
+  --chip-bg:#f4f6fb; --code-bg:#0f172a; --code-text:#e2e8f0; --code-border:transparent;
+  --shadow:0 1px 3px rgba(15,23,42,.08); --shadow2:0 8px 24px rgba(15,23,42,.10);
+  --ok-bg:#e7f8ee; --ok-border:#bfe8cf; --ok-text:#14532d;
+  --err-bg:#fdecec; --err-border:#f5c2c2;
+  --info-bg:#eef2ff; --info-border:#c7d2fe; --info-text:#3b3fa0;
+  --glass:rgba(255,255,255,.8);
 }
-[data-theme="light"]{
-  --bg:#eef1f7; --card:rgba(255,255,255,.85); --card-solid:#fff;
-  --text:#1f2430; --muted:#5a6178; --line:#dfe3ee;
+[data-theme="dark"]{
+  --bg:#0b1020; --card:#151b2e; --text:#e7eaf3; --muted:#9aa3b8; --border:#2a3352;
+  --chip-bg:#1d2440; --code-bg:#060b18; --code-text:#e2e8f0; --code-border:#1c2542;
+  --shadow:0 1px 3px rgba(0,0,0,.45); --shadow2:0 10px 28px rgba(0,0,0,.5);
+  --ok-bg:#12251c; --ok-border:#1f5136; --ok-text:#86efac;
+  --err-bg:#2a1414; --err-border:#6b2020;
+  --info-bg:#191f3d; --info-border:#37427a; --info-text:#c7d2fe;
+  --glass:rgba(21,27,46,.75);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  color:var(--text); background:var(--bg); min-height:100vh;
-  transition:background .4s, color .4s;
-}
-body::before{
-  content:""; position:fixed; inset:0; z-index:-1; opacity:.9;
-  background:
-    radial-gradient(600px 400px at 15% 10%, rgba(124,92,255,.18), transparent 60%),
-    radial-gradient(700px 500px at 85% 25%, rgba(34,211,238,.12), transparent 60%),
-    radial-gradient(800px 600px at 50% 110%, rgba(124,92,255,.10), transparent 60%);
-  animation:glow 14s ease-in-out infinite alternate;
-}
-[data-theme="light"] body::before{opacity:.5}
-@keyframes glow{from{transform:translateY(0)}to{transform:translateY(-30px)}}
-
-header{
-  background:var(--card); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--line);
-  padding:16px 20px; position:sticky; top:0; z-index:5;
-}
-.header-row{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap}
-h1{font-size:1.25rem; margin:0; letter-spacing:.2px}
-.icon-btn{
-  border:1px solid var(--line); background:transparent; color:var(--text);
-  border-radius:12px; padding:7px 11px; cursor:pointer; font-size:1rem; transition:transform .2s, background .2s;
-}
-.icon-btn:hover{transform:rotate(-12deg) scale(1.08)}
-.hud{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:10px}
-.pill{
-  display:inline-flex; align-items:center; gap:6px; font-size:.8rem; color:var(--muted);
-  border:1px solid var(--line); border-radius:999px; padding:4px 12px; background:transparent;
-}
-.pill b{color:var(--text)}
-.progress{height:12px; background:var(--line); border-radius:8px; overflow:hidden; margin-top:10px; box-shadow:inset 0 1px 3px rgba(0,0,0,.25)}
-#bar{
-  height:100%; width:0; border-radius:8px;
-  background:linear-gradient(90deg,var(--accent),var(--accent2),var(--ok),var(--accent));
-  background-size:300% 100%; animation:flow 6s linear infinite; transition:width .6s cubic-bezier(.22,1,.36,1);
-}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);transition:background .35s,color .35s}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(640px 320px at 12% -6%,rgba(99,102,241,.16),transparent),
+             radial-gradient(560px 320px at 88% -2%,rgba(34,197,94,.12),transparent)}
+header{background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:16px 20px;box-shadow:var(--shadow);position:sticky;top:0;z-index:5}
+h1{font-size:1.3rem;margin:0 0 10px;background:linear-gradient(90deg,#6366f1,#8b5cf6,#22c55e);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+.progress{height:10px;background:var(--border);border-radius:6px;overflow:hidden;margin-bottom:8px}
+#bar{height:100%;width:0;border-radius:6px;transition:width .5s cubic-bezier(.2,.8,.3,1);
+  background:linear-gradient(90deg,#6366f1,#8b5cf6,#22c55e,#6366f1);background-size:300% 100%;animation:flow 6s linear infinite}
 @keyframes flow{to{background-position:300% 0}}
-#barText{font-size:.8rem; color:var(--muted); margin-top:6px}
-
-nav{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:12px}
-nav button.tab{
-  border:1px solid var(--line); background:transparent; color:var(--text);
-  border-radius:22px; padding:8px 18px; cursor:pointer; font-size:.92rem; position:relative;
-  transition:transform .2s, box-shadow .2s, background .2s, color .2s;
-}
-nav button.tab:hover{transform:translateY(-2px); box-shadow:0 6px 18px rgba(124,92,255,.25)}
-nav button.tab.active{
-  background:linear-gradient(135deg,var(--accent),#9f7bff); color:#fff; border-color:transparent;
-  box-shadow:0 8px 24px rgba(124,92,255,.4);
-}
+#barText{font-size:.8rem;color:var(--muted)}
+.stats{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:.85rem;color:var(--muted);margin-top:8px}
+.stats b{color:var(--text)}
+nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+nav button{border:1px solid var(--border);background:var(--chip-bg);color:var(--text);border-radius:20px;padding:6px 14px;cursor:pointer;font-size:.9rem;transition:transform .15s,box-shadow .15s,background .2s}
+nav button:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+nav button.active{background:linear-gradient(90deg,#6366f1,#8b5cf6);color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(99,102,241,.35)}
 nav .reset{border:none;background:none;color:var(--muted);font-size:.78rem;margin-left:auto;text-decoration:underline;cursor:pointer}
-nav .reset:hover{color:var(--err)}
-
-main{max-width:860px;margin:24px auto;padding:0 16px}
-.card{
-  background:var(--card-solid); border:1px solid var(--line);
-  border-radius:18px; padding:22px; margin-bottom:16px;
-  box-shadow:0 4px 14px rgba(0,0,0,.18), 0 1px 3px rgba(0,0,0,.12);
-  animation:rise .5s ease both; transition:transform .2s, box-shadow .2s;
-}
-.card:hover{transform:translateY(-2px); box-shadow:0 10px 28px rgba(0,0,0,.25), 0 2px 6px rgba(0,0,0,.12)}
-@keyframes rise{from{opacity:0; transform:translateY(18px)}to{opacity:1; transform:translateY(0)}}
-.card.shake{animation:shake .4s}
-@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
-.card.task-anim{animation:swap .35s ease}
-@keyframes swap{from{opacity:0; transform:translateY(10px) scale(.985)}to{opacity:1; transform:none}}
-
-h2{margin-top:0; background:linear-gradient(90deg,var(--text),var(--accent2)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; display:inline-block}
-h3{margin:0 0 8px}
-p, li{line-height:1.6}
-
-pre.code,pre{font-family:ui-monospace,Consolas,"Courier New",monospace;background:#0f172a;color:#e2e8f0;padding:14px;border-radius:12px;overflow-x:auto;font-size:.92rem;line-height:1.55;white-space:pre;border:1px solid #1e293b}
-.out{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4);color:var(--ok);padding:10px 12px;border-radius:12px;font-family:ui-monospace,monospace;white-space:pre-wrap;margin-top:8px;animation:pop .3s ease}
-@keyframes pop{from{opacity:0; transform:scale(.97)}to{opacity:1; transform:scale(1)}}
-.reveal-btn{margin-top:8px;border:1px solid var(--line);background:transparent;color:var(--text);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:.85rem;transition:background .2s}
-.reveal-btn:hover{background:rgba(124,92,255,.15)}
-.fillbox{font-family:ui-monospace,Consolas,monospace;background:#0f172a;color:#e2e8f0;padding:14px;border-radius:12px;overflow-x:auto;font-size:.92rem;line-height:2.1;white-space:pre-wrap;border:1px solid #1e293b}
-input.blank{font-family:ui-monospace,Consolas,monospace;border:2px solid var(--warn);background:var(--card-solid);border-radius:8px;padding:4px 10px;font-size:.9rem;min-width:90px;color:var(--text);outline:none;transition:box-shadow .2s, border-color .2s}
-input.blank:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(124,92,255,.25)}
-textarea{font-family:ui-monospace,Consolas,monospace;border:1px solid var(--line);background:var(--card-solid);color:var(--text);border-radius:10px;padding:10px;font-size:.95rem;width:100%;min-height:84px;resize:vertical;outline:none;transition:box-shadow .2s, border-color .2s}
-textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(124,92,255,.2)}
-.btn{border:none;border-radius:12px;padding:10px 18px;cursor:pointer;font-size:.95rem;margin:12px 8px 0 0;transition:transform .15s, box-shadow .2s, filter .2s}
-.btn:active{transform:scale(.96)}
-.btn.primary{background:linear-gradient(135deg,var(--accent),#9f7bff);color:#fff;box-shadow:0 6px 18px rgba(124,92,255,.35)}
-.btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(124,92,255,.45)}
-.btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--line)}
-.btn.ghost:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.2)}
-.feedback{margin-top:12px;padding:12px;border-radius:12px;display:none;white-space:pre-wrap;animation:pop .3s ease}
-.feedback.ok{display:block;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4);color:var(--ok)}
-.feedback.err{display:block;background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.4);color:var(--err)}
-.feedback.info{display:block;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.35);color:var(--accent2)}
+main{max-width:860px;margin:20px auto;padding:0 16px;position:relative;z-index:1}
+.card{background:var(--card);border-radius:16px;padding:22px;box-shadow:var(--shadow);margin-bottom:16px;border:1px solid var(--border);animation:fadeUp .45s ease both;transition:box-shadow .25s}
+.card:hover{box-shadow:var(--shadow2)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+h2{margin-top:0}
+pre.code,pre{font-family:ui-monospace,Consolas,"Courier New",monospace;background:var(--code-bg);color:var(--code-text);padding:14px;border-radius:12px;overflow-x:auto;font-size:.92rem;line-height:1.55;white-space:pre;border:1px solid var(--code-border)}
+.out{background:var(--ok-bg);border:1px solid var(--ok-border);color:var(--ok-text);padding:10px 12px;border-radius:10px;font-family:ui-monospace,monospace;white-space:pre-wrap;margin-top:8px}
+.reveal-btn{margin-top:8px;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:.85rem;transition:transform .15s}
+.reveal-btn:hover{transform:translateY(-1px)}
+.fillbox{font-family:ui-monospace,Consolas,monospace;background:var(--code-bg);color:var(--code-text);padding:14px;border-radius:12px;overflow-x:auto;font-size:.92rem;line-height:1.9;white-space:pre-wrap;border:1px solid var(--code-border)}
+input.blank{font-family:ui-monospace,Consolas,monospace;border:2px solid #e0c869;background:#fff8e1;border-radius:8px;padding:4px 8px;font-size:.9rem;min-width:90px;color:#1f2430;transition:box-shadow .2s,border-color .2s}
+input.blank:focus{outline:none;border-color:#8b5cf6;box-shadow:0 0 0 3px rgba(139,92,246,.25)}
+textarea{font-family:ui-monospace,Consolas,monospace;border:1px solid var(--border);border-radius:10px;padding:10px;font-size:.95rem;width:100%;min-height:80px;resize:vertical;background:var(--code-bg);color:var(--code-text);transition:box-shadow .2s,border-color .2s}
+textarea:focus{outline:none;border-color:#8b5cf6;box-shadow:0 0 0 3px rgba(139,92,246,.25)}
+.btn{border:none;border-radius:10px;padding:9px 16px;cursor:pointer;font-size:.95rem;margin:10px 8px 0 0;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn.primary{background:linear-gradient(90deg,#6366f1,#8b5cf6);color:#fff;box-shadow:0 4px 12px rgba(99,102,241,.3)}
+.btn.ghost{background:var(--chip-bg);color:var(--text);border:1px solid var(--border)}
+.feedback{margin-top:12px;padding:12px;border-radius:10px;display:none;white-space:pre-wrap}
+.feedback.ok{display:block;background:var(--ok-bg);border:1px solid var(--ok-border);color:var(--ok-text)}
+.feedback.err{display:block;background:var(--err-bg);border:1px solid var(--err-border);color:var(--err-text)}
+.feedback.info{display:block;background:var(--info-bg);border:1px solid var(--info-border);color:var(--info-text)}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.shake{animation:shake .4s}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.chip{border:1px solid var(--line);border-radius:16px;padding:6px 14px;background:transparent;color:var(--text);cursor:pointer;font-size:.85rem;transition:transform .2s, background .2s, box-shadow .2s}
-.chip:hover{transform:translateY(-2px);box-shadow:0 5px 14px rgba(0,0,0,.2)}
-.chip.active{background:linear-gradient(135deg,var(--accent),#9f7bff);color:#fff;border-color:transparent;box-shadow:0 6px 18px rgba(124,92,255,.4)}
-.chip.done{border-color:var(--ok);color:var(--ok)}
-.chip.done.active{color:#fff}
-.options label{display:block;padding:11px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer;transition:border-color .2s, transform .2s, background .2s}
-.options label:hover{border-color:var(--accent);transform:translateX(6px);background:rgba(124,92,255,.07)}
+.chip{border:1px solid var(--border);border-radius:16px;padding:5px 12px;background:var(--chip-bg);color:var(--text);cursor:pointer;font-size:.85rem;transition:transform .15s,background .2s,box-shadow .15s}
+.chip:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.chip.active{background:linear-gradient(90deg,#6366f1,#8b5cf6);color:#fff;border-color:transparent}
+.chip.done{border-color:#22c55e;background:rgba(34,197,94,.12)}
+.options label{display:block;padding:10px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;cursor:pointer;transition:transform .15s,border-color .15s,background .15s}
+.options label:hover{border-color:#8b5cf6;transform:translateX(4px);background:rgba(139,92,246,.06)}
 .qnum{font-weight:600;margin:18px 0 8px}
-#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
-.levelup{
-  position:fixed; left:50%; top:18%; transform:translateX(-50%);
-  background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#fff;
-  padding:12px 26px; border-radius:999px; font-weight:600; z-index:60;
-  box-shadow:0 12px 34px rgba(124,92,255,.5); animation:pop .3s ease;
-}
+details.extra{margin-top:12px;border:1px solid var(--border);border-radius:12px;padding:0 14px;background:var(--chip-bg)}
+details.extra summary{cursor:pointer;padding:10px 0;font-weight:600;user-select:none}
+details.extra[open] summary{color:#8b5cf6}
+details.extra p,details.extra ul{font-size:.92rem}
 @media(max-width:600px){main{padding:0 10px}.card{padding:16px}h1{font-size:1.05rem}}
-footer{max-width:860px;margin:30px auto;padding:0 16px 30px;color:var(--muted);font-size:.8rem}
+footer{max-width:860px;margin:30px auto;padding:0 16px 30px;color:var(--muted);font-size:.8rem;position:relative;z-index:1}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.confetti{position:fixed;top:-16px;z-index:999;pointer-events:none;border-radius:2px;animation:fall linear forwards}
 </style>
 </head>
 <body>
 <header>
-  <div class="header-row">
-    <h1>🐍 Python-тренажёр: базовые типы данных</h1>
-    <button id="themeBtn" class="icon-btn" title="Переключить тему">☀️</button>
-  </div>
-  <div class="hud">
-    <span class="pill">⚡ <b id="xpVal">0</b> XP</span>
-    <span class="pill">🔥 серия: <b id="streakVal">0</b></span>
-    <span class="pill">🏅 <b id="lvlVal">Новичок</b></span>
-    <span class="pill">✅ решено: <b id="cntVal">0</b></span>
-  </div>
+  <h1>&#128013; Python-тренажёр: базовые типы данных</h1>
   <div class="progress"><div id="bar"></div></div>
   <div id="barText"></div>
+  <div class="stats" id="stats"></div>
   <nav>
-    <button class="tab" data-tab="theory">Теория</button>
-    <button class="tab" data-tab="tasks">Тренажёр</button>
-    <button class="tab" data-tab="quiz">Итоговый тест</button>
+    <button data-tab="theory" class="active">Теория</button>
+    <button data-tab="tasks">Тренажёр</button>
+    <button data-tab="quiz">Итоговый тест</button>
+    <button id="themeBtn">🌙</button>
     <button id="resetBtn" class="reset">Сбросить прогресс</button>
   </nav>
 </header>
 <main id="app"></main>
 <footer>Учебный проект: интерактивный тренажёр по модулю 1 «Переменные и типы». Прогресс сохраняется локально в браузере.</footer>
-
 <script>
 "use strict";
 
 /* =========================================================
-   СОДЕРЖАНИЕ (данные). Здесь только контент: теория, задания,
-   тест. Логика интерфейса — ниже, отдельно.
+   СОДЕРЖАНИЕ (данные). Теория, задания, тест.
    ========================================================= */
 
 var THEORY = [
 {
  id: "s1",
- title: "Переменные и типы",
+ title: "Переменные и присваивание",
  html:
-  "<p><b>Переменная</b> — это имя, связанное со значением. Знак = — это не «равно», как в математике, а присваивание: справа вычисляется значение, слева даётся имя.</p>" +
+  "<p><b>Переменная</b> — это имя, связанное со значением. Знак <code>=</code> — это не «равно», как в математике, а присваивание: справа вычисляется значение, слева даётся имя.</p>" +
   "<pre class='code'>name = \"Аня\"\nage = 15\nprice = 3.14\nis_ready = True</pre>" +
-  "<p>У каждого значения есть <b>тип</b>. Четыре базовых типа: <b>int</b> — целые числа, <b>float</b> — дробные, <b>str</b> — строки, <b>bool</b> — логические значения (True и False). Узнать тип можно функцией type():</p>" +
-  "<div class='demo'><pre class='code'>print(type(15))\nprint(type(3.14))\nprint(type(\"Аня\"))\nprint(type(True))</pre><button class='reveal-btn'>Показать вывод</button><div class='out' hidden>&lt;class 'int'&gt;\n&lt;class 'float'&gt;\n&lt;class 'str'&gt;\n&lt;class 'bool'&gt;</div></div>" +
-  "<p>Имена переменных пишут латиницей, без пробелов, не начиная с цифры. Регистр важен: <code>Age</code> и <code>age</code> — две разные переменные.</p>"
+  "<div class='demo'><pre class='code'>print(name)\nprint(age)</pre><button class='reveal-btn'>Показать вывод</button><div class='out' hidden>Аня\n15</div></div>" +
+  "<details class='extra'><summary>Что будет, если присвоить переменной новое значение?</summary>" +
+  "<p>Старое значение просто стирается. Программа выполняется сверху вниз, поэтому в момент использования переменной там лежит самое свежее значение:</p>" +
+  "<pre class='code'>x = 5\nx = 10\nprint(x)   # 10 — пятёрки больше нигде нет</pre>" +
+  "<p>Это не ошибка, а нормальная работа программ: так делают постоянно, например <code>count = count + 1</code> — «взять старое значение, прибавить 1 и записать обратно».</p></details>"
 },
 {
  id: "s2",
- title: "Числа: int и float",
+ title: "Имена переменных",
  html:
-  "<p><b>int</b> — целые числа (7, 0, -42), <b>float</b> — дробные. Дробное число записывается через точку: 3.14, а не 3,14.</p>" +
-  "<p>Основные операции: + - * (как в математике), / — обычное деление, // — целая часть, % — остаток, ** — степень.</p>" +
-  "<div class='demo'><pre class='code'>print(7 + 3)    # 10\nprint(7 - 3)    # 4\nprint(7 * 3)    # 21\nprint(7 / 2)    # 3.5 — обычное деление\nprint(7 // 2)   # 3 — целая часть\nprint(7 % 2)    # 1 — остаток\nprint(2 ** 10)  # 1024 — степень</pre><button class='reveal-btn'>Показать вывод</button><div class='out' hidden>10\n4\n21\n3.5\n3\n1\n1024</div></div>" +
-  "<p>Оператор <code>/</code> всегда возвращает float, даже если делится нацело: 8 / 2 даст 2.0.</p>" +
-  "<div class='demo'><pre class='code'>print(0.1 + 0.2)</pre><button class='reveal-btn'>Показать вывод</button><div class='out' hidden>0.30000000000000004</div></div>" +
-  "<p>Это не баг Python, а свойство двоичного представления дробных чисел — про него полезно знать заранее.</p>"
+  "<p>Имя переменной пишут латиницей, без пробелов и кавычек. Правила строгие: их нарушение — сразу SyntaxError, программа даже не запустится.</p>" +
+  "<ul>" +
+  "<li>Можно: <code>age</code>, <code>user_name</code>, <code>x2</code>, <code>total_sum</code>.</li>" +
+  "<li>Нельзя: <code>2x</code> (начинается с цифры), <code>user name</code> (пробел), <code>user-name</code> (дефис Python считает вычитанием!).</li>" +
+  "</ul>" +
+  "<p>Регистр важен: <code>Age</code> и <code>age</code> — две разные переменные.</p>" +
+  "<div class='demo'><pre class='code'>user_name = \"Аня\"\nprint(user_name)  # Аня\nprint(User_name)  # NameError: имя с большой буквы не создано</pre><button class='reveal-btn'>Показать вывод</button><div class='out' hidden>Аня\nNameError: name 'User_name' is not defined</div></div>" +
+  "<details class='extra'><summary>Как называют переменные настоящие программисты?</summary>" +
+  "<p>Стиль <b>snake_case</b>: слова маленькими буквами, между ними подчёркивания — <code>user_name</code>, <code>max_price</code>, <code>items_count</code>. Это не требование языка, а общепринятое соглашение: так код читается легче. Имя должно объяснять смысл: <code>x</code> сойдёт для короткой задачки, а в большой программе лучше <code>game_score</code>, чем <code>s</code>.</p></details>"
 },
 {
  id: "s3",
- title: "Строки: str",
+ title: "Числа: int и float",
  html:
-  "<p><b>str</b> — текст в кавычках (одинарных или двойных). Строки можно склеивать знаком + и повторять знаком *.</p>" +
-  "<div class='demo'><pre class='code'>print(\"Py\" + \"thon\")   # склейка\nprint(\"ha\" * 3)       # повтор\nprint(len(\"Python\"))  # длина строки</pre><button class='reveal-btn'>Показать вывод</button><div class='out' hidden>Python\nhahaha\n6</div></div>" +
-  "<p><b>f-строка</b> — удобный способ вставить значения переменных в текст. Перед кавычками ставится буква f, а выражения пишутся в фигурных скобках:</p>" +
-  "<div class='demo'><pre class='code'>name = \"Аня\"\nage = 15\nprint(f\"Меня зовут {name}, мне {age} лет\")</pre><button class='reveal-btn'>Показать вывод</button><div class='out' hidden>Меня зовут Аня, мне 15 лет</div></div>"
+  "<p><b>int</b> — целые числа (7, 0, -42), <b>float</b> — дробные. Дробное число записывается через точку: 3.14, а не 3,14.</p>" +
+  "<p>Основные операции: <code>+ - *</code> (как в математике), <code>/</code> — обычное деление, <code>//</code> — целая часть, <code>%</code> — остаток, <code>**</code> — степень.</p>" +
+  "<div class='demo'><pre class='code'>print(7 + 3)    # 10\nprint(7 - 3)    # 4\nprint(7 * 3)    # 21\nprint(7 / 2)    # 3.5 — обычное деление\nprint(7 // 2)   # 3 — целая часть\nprint(7 % 2)    # 1 — остаток\nprint(2 ** 10)  # 1024 — степень</pre><button class='reveal-btn'>Показать вывод</button><div class='out' hidden>10\n4\n21\n3.5\n3\n1\n1024</div></div>" +
+  "<p>Оператор <code>/</code> всегда возвращает float, даже если делится нацело: 8 / 2 даст 2.0.</p>" +
+  "<div class='demo'><pre class='code'>print(0.1 + 0.2)</pre><button class='reveal-btn'>Показать вывод</button><div class='out' hidden>0.30000000000000004</div></div>" +
+  "<p>Это не баг Python, а свойство двоичного представления дробных чисел — про него полезно знать заранее.</p>" +
+  "<details class='extra'><summary>Как записать очень большое число, чтобы не запутаться в нулях?</summary>" +
+  "<p>Python разрешает ставить подчёркивания между разрядами: <code>1_000_000</code> — это миллион, а <code>3_141_592</code> — круглое число Пи с точностью до единицы. Подчёркивания игнорируются, они только для читаемости: <code>print(1_000_000)</code> напечатает <code>1000000</code>.</p></details>"
 },
 {
  id: "s4",
+ title: "Строки: str",
+ html:
+  "<p><b>str</b> — текст в кавычках (одинарных или двойных). Строки можно склеивать знаком <code>+</code> и повторять знаком <code>*</code>.</p>" +
+  "<div class='demo'><pre class='code'>print(\"Py\" + \"thon\")   # склейка\nprint(\"ha\" * 3)       # повтор\nprint(len(\"Python\"))  # длина строки</pre><button class='reveal-btn'>Показать вывод</button><div class='out' hidden>Python\nhahaha\n6</div></div>" +
+  "<p>Функция <code>len()</code> считает символы — включая пробелы: <code>len(\"a b\")</code> даст 3.</p>" +
+  "<details class='extra'><summary>А как напечатать текст с новой строки внутри одной строки?</summary>" +
+  "<p>Спецсимвол <code>\\n</code> означает «перевод строки»:</p>" +
+  "<pre class='code'>print(\"строка 1\\nстрока 2\")</pre>" +
+  "<p>Напечатает два отдельных абзаца. А если нужно напечатать саму кавычку внутри кавычек, используют <code>\"</code> — обратный слэш «экранирует» следующий символ.</p></details>"
+},
+{
+ id: "s5",
+ title: "f-строки",
+ html:
+  "<p><b>f-строка</b> — удобный способ вставить значения переменных в текст. Перед кавычками ставится буква f, а выражения пишутся в фигурных скобках:</p>" +
+  "<div class='demo'><pre class='code'>name = \"Аня\"\nage = 15\nprint(f\"Меня зовут {name}, мне {age} лет\")</pre><button class='reveal-btn'>Показать вывод</button><div class='out' hidden>Меня зовут Аня, мне 15 лет</div></div>" +
+  "<p>Без f-строки пришлось бы склеивать всё вручную: <code>\"Меня зовут \" + name + \", мне \" + str(age) + \" лет\"</code> — длинно и легко ошибиться с кавычками и пробелами.</p>" +
+  "<details class='extra'><summary>В фигурных скобках можно не только подставлять переменные</summary>" +
+  "<p>Там разрешены любые выражения — Python сначала вычислит их, а потом вставит результат в текст:</p>" +
+  "<pre class='code'>price = 120\nprint(f\"Со скидкой: {price * 0.8}\")   # Со скидкой: 96.0\nprint(f\"{2 + 2}\")                      # 4</pre></details>"
+},
+{
+ id: "s6",
  title: "Логический тип: bool",
  html:
   "<p><b>bool</b> — всего два значения: True и False. Они получаются из сравнений и используются в условиях.</p>" +
   "<div class='demo'><pre class='code'>print(5 > 3)           # True\nprint(2 == 3)          # False\nprint(3 != 3)          # False\nprint(True and False)  # False\nprint(True or False)   # True\nprint(not True)        # False</pre><button class='reveal-btn'>Показать вывод</button><div class='out' hidden>True\nFalse\nFalse\nFalse\nTrue\nFalse</div></div>" +
+  "<p>Сравнения: <code>==</code> равно, <code>!=</code> не равно, <code>&lt;</code> <code>&gt;</code> <code>&lt;=</code> <code>&gt;=</code> — как в математике.</p>" +
   "<p>Функция bool() превращает значение в True или False. «Пустые» значения — 0 и пустая строка \"\" — дают False, всё остальное — True:</p>" +
-  "<div class='demo'><pre class='code'>print(bool(0))       # False\nprint(bool(42))      # True\nprint(bool(\"\"))      # False\nprint(bool(\"0\"))     # True — это непустая строка!\nprint(bool(\"False\")) # True — и это тоже</pre><button class='reveal-btn'>Показать вывод</button><div class='out' hidden>False\nTrue\nFalse\nTrue\nTrue</div></div>"
+  "<div class='demo'><pre class='code'>print(bool(0))       # False\nprint(bool(42))      # True\nprint(bool(\"\"))      # False\nprint(bool(\"0\"))     # True — это непустая строка!\nprint(bool(\"False\")) # True — и это тоже</pre><button class='reveal-btn'>Показать вывод</button><div class='out' hidden>False\nTrue\nFalse\nTrue\nTrue</div></div>" +
+  "<details class='extra'><summary>Ловушка: \"False\" — это не False</summary>" +
+  "<p>Строка с любым содержимым — непустая, поэтому bool(\"False\") даёт True. Логический тип важен сам по себе, а не «что написано в строке». Это одна из самых частых ошибок новичков — запомни её сейчас, и она больше никогда не застанет врасплох.</p></details>"
 },
 {
- id: "s5",
+ id: "s7",
  title: "Преобразование типов и input()",
  html:
   "<p>Функции <b>int()</b>, <b>float()</b> и <b>str()</b> превращают значение в нужный тип:</p>" +
   "<div class='demo'><pre class='code'>print(int(\"42\") + 1)    # 43\nprint(float(\"2.5\") * 2) # 5.0\nprint(str(42) + \"!\")    # 42!</pre><button class='reveal-btn'>Показать вывод</button><div class='out' hidden>43\n5.0\n42!</div></div>" +
   "<p><b>input()</b> всегда возвращает строку — даже если пользователь ввёл цифры. Поэтому перед арифметикой результат нужно преобразовать:</p>" +
-  "<div class='demo'><pre class='code'>age = input(\"Возраст: \")   # ввели 15\nprint(age + 1)             # TypeError!\nprint(int(age) + 1)        # 16 — так правильно</pre><button class='reveal-btn'>Показать вывод</button><div class='out' hidden>TypeError: can only concatenate str (not \\\"int\\\") to str\n16</div></div>" +
-  "<p><b>Важно:</b> int(\"3.5\") вызовет ошибку ValueError — int() не умеет превращать строку с точкой в целое число. Нужно сначала float(\"3.5\"), а уже потом при необходимости int(float(\"3.5\")).</p>"
+  "<div class='demo'><pre class='code'>age = input(\"Возраст: \")   # ввели 15\nprint(age + 1)             # TypeError!\nprint(int(age) + 1)        # 16 — так правильно</pre><button class='reveal-btn'>Показать вывод</button><div class='out' hidden>TypeError: can only concatenate str (not \"int\") to str\n16</div></div>" +
+  "<p><b>Важно:</b> int(\"3.5\") вызовет ошибку ValueError — int() не умеет превращать строку с точкой в целое число. Нужно сначала float(\"3.5\"), а уже потом при необходимости int(float(\"3.5\")).</p>" +
+  "<details class='extra'><summary>Маленький трюк: int() терпит пробелы</summary>" +
+  "<p><code>int(\"  42 \")</code> спокойно даст 42 — Python сам обрежет лишние пробелы. А вот <code>int(\"4 2\")</code> уже ошибка: внутри строки лишний символ. Практический вывод: пробелы по краям ввода не страшны, лишние символы внутри — падение.</p></details>"
 },
 {
- id: "s6",
+ id: "s8",
  title: "Типичные ошибки",
  html:
   "<ul>" +
   "<li><code>\"5\" + 2</code> — TypeError: строку и число складывать нельзя. Решение: int(\"5\") + 2 или \"5\" + str(2).</li>" +
-  "<li><b>input() без преобразования</b> — любой ввод это строка; даже «15 < 16» со строками сравнит их как текст.</li>" +
+  "<li><b>input() без преобразования</b> — любой ввод это строка; даже «15 &lt; 16» со строками сравнит их как текст.</li>" +
   "<li><code>int(\"3.5\")</code> — ValueError: строку с точкой нельзя напрямую превратить в целое.</li>" +
   "<li><b>= и ==</b> — знак = присваивает значение, знак == сравнивает.</li>" +
   "<li><b>Пропущенные кавычки</b> — print(Привет) без кавычек ищет переменную с именем Привет и падает с NameError.</li>" +
+  "<li><b>Забытая скобка</b> — print(\"Аня\" без закрывающей скобки — SyntaxError: unexpected EOF.</li>" +
+  "<li><b>Кавычки разных видов</b> — если открыл строку двойной кавычкой, закрывай тоже двойной: print(\"Аня') — SyntaxError.</li>" +
   "</ul>" +
-  "<p>Читая сообщение об ошибке, смотрите на последнюю строку: там тип ошибки и краткое объяснение, а выше — номер строки, где она произошла.</p>"
+  "<details class='extra'><summary>Как правильно читать сообщение об ошибке</summary>" +
+  "<p>Читай <b>снизу вверх</b>. Последняя строка — тип ошибки и краткое объяснение («TypeError: ...»). Чуть выше — номер строки, где всё случилось. А сам traceback читают с конца: последняя строка — где упало, предыдущие — как программа туда пришла. Научишься читать ошибки — будешь чинить код втрое быстрее.</p></details>"
 }
 ];
 
@@ -351,6 +335,22 @@ var TASKS = [
  correct: 1,
  hint: "Проверьте: что произойдёт, если результат input() сразу использовать в арифметике?",
  explanation: "input() всегда возвращает str. Чтобы получить число, результат нужно преобразовать: int(input()) или float(input())."
+},
+{
+ id: "t14", kind: "choice", title: "Что вернёт деление?",
+ question: "Какой тип у результата выражения 10 / 2?",
+ options: ["int", "float", "str", "bool"],
+ correct: 1,
+ hint: "Оператор / в Python всегда даёт дробный результат — даже если делится нацело.",
+ explanation: "Оператор / всегда возвращает float: 10 / 2 даёт 2.0, а не 2. Чтобы получить целую часть, нужен оператор // — тогда 10 // 2 будет int."
+},
+{
+ id: "t15", kind: "predict", title: "Строка-ловушка",
+ prompt: "Что напечатает программа? Введите каждый вывод с новой строки.",
+ code: "x = \"12\"\ny = 3\nprint(x * y)\nprint(x + str(y))",
+ expected: ["121212", "123"],
+ hint: "Умножение строки на число повторяет её. А что делает + для двух строк?",
+ explanation: "\"12\" * 3 повторяет строку три раза: 121212. str(y) превращает 3 в \"3\", и сложение строк склеивает их: \"12\" + \"3\" = \"123\". Ни в одном случае не получается число!"
 }
 ];
 
@@ -367,7 +367,7 @@ var QUIZ = {
 };
 
 /* =========================================================
-   ЛОГИКА ИНТЕРФЕЙСА. Содержание выше не меняется.
+   ЛОГИКА ИНТЕРФЕЙСА
    ========================================================= */
 
 var currentTab = "theory";
@@ -375,9 +375,7 @@ var currentTaskId = TASKS[0].id;
 var variants = {};
 var attempts = {};
 var chipsEl = null;
-var streak = 0;
-var bestStreak = parseInt(localStorage.getItem("pytypes_best") || "0", 10) || 0;
-var solved = loadSet();
+var streak = parseInt(localStorage.getItem("pytypes_streak") || "0", 10);
 
 function $(id){ return document.getElementById(id); }
 
@@ -409,89 +407,56 @@ function saveSolved(){
   localStorage.setItem("pytypes_solved", JSON.stringify(Array.from(solved)));
 }
 
-function levelName(xp){
-  if(xp >= 140) return "Гуру";
-  if(xp >= 105) return "Мастер";
-  if(xp >= 70) return "Знаток";
-  if(xp >= 35) return "Ученик";
+function levelName(count){
+  if(count >= 12) return "Гуру Python";
+  if(count >= 8) return "Знаток";
+  if(count >= 4) return "Ученик";
   return "Новичок";
 }
 
 function updateProgress(){
   var total = TASKS.length + 1;
   var p = Math.round(solved.size / total * 100);
-  var xp = solved.size * 10;
   $("bar").style.width = p + "%";
   $("barText").textContent = "Прогресс: " + solved.size + " из " + total + " (" + p + "%)";
-  $("xpVal").textContent = xp;
-  $("streakVal").textContent = streak;
-  $("cntVal").textContent = solved.size;
-  var lvl = levelName(xp);
-  $("lvlVal").textContent = lvl;
-  localStorage.setItem("pytypes_lvl", lvl);
+  $("stats").innerHTML =
+    "⚡ <b>" + (solved.size * 10) + "</b> XP" +
+    " · 🔥 серия: <b>" + streak + "</b>" +
+    " · 🏅 <b>" + levelName(solved.size) + "</b>" +
+    " · ✅ решено: <b>" + solved.size + "/" + TASKS.length + "</b>";
 }
 
-/* ---------- Конфетти ---------- */
-
-function confetti(){
-  var cvs = $("confetti");
-  if(!cvs) return;
-  var ctx = cvs.getContext("2d");
-  cvs.width = window.innerWidth; cvs.height = window.innerHeight;
-  var colors = ["#7c5cff","#22d3ee","#34d399","#fbbf24","#f87171","#f472b6"];
-  var parts = [];
-  for(var i = 0; i < 90; i++){
-    parts.push({
-      x: cvs.width/2 + (Math.random()-0.5)*160,
-      y: cvs.height*0.35,
-      vx: (Math.random()-0.5)*11,
-      vy: -6 - Math.random()*8,
-      s: 4 + Math.random()*6,
-      c: colors[Math.floor(Math.random()*colors.length)],
-      rot: Math.random()*Math.PI,
-      vr: (Math.random()-0.5)*0.3
-    });
-  }
-  var start = Date.now();
-  (function frame(){
-    ctx.clearRect(0,0,cvs.width,cvs.height);
-    for(var i = 0; i < parts.length; i++){
-      var p = parts[i];
-      p.vy += 0.3; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
-      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
-      ctx.fillStyle = p.c; ctx.globalAlpha = Math.max(0, 1 - (Date.now()-start)/1200);
-      ctx.fillRect(-p.s/2, -p.s/2, p.s, p.s*0.6);
-      ctx.restore();
-    }
-    if(Date.now() - start < 1300) requestAnimationFrame(frame);
-    else ctx.clearRect(0,0,cvs.width,cvs.height);
-  })();
-}
-
-function levelUpCheck(oldLvl){
-  var newLvl = levelName(solved.size * 10);
-  if(newLvl !== oldLvl){
-    var d = document.createElement("div");
-    d.className = "levelup";
-    d.textContent = "🏅 Новый уровень: " + newLvl + "!";
-    document.body.appendChild(d);
-    setTimeout(function(){ d.remove(); }, 2600);
+function confetti(n){
+  var colors = ["#6366f1","#8b5cf6","#22c55e","#f59e0b","#ef4444","#06b6d4"];
+  for(var i = 0; i < n; i++){
+    var c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = (Math.random()*100) + "vw";
+    var s = 6 + Math.random()*8;
+    c.style.width = s + "px";
+    c.style.height = s + "px";
+    c.style.background = colors[Math.floor(Math.random()*colors.length)];
+    c.style.animationDuration = (1.4 + Math.random()*1.3) + "s";
+    c.style.animationDelay = (Math.random()*0.3) + "s";
+    document.body.appendChild(c);
+    (function(el){
+      setTimeout(function(){ el.remove(); }, 3200);
+    })(c);
   }
 }
 
-/* ---------- Тема ---------- */
-
-function applyTheme(t){
-  document.documentElement.setAttribute("data-theme", t);
-  localStorage.setItem("pytypes_theme", t);
-  var b = $("themeBtn");
-  if(b) b.textContent = (t === "dark" ? "☀️" : "🌙");
+function showFeedback(fb, cls, text){
+  fb.className = "feedback " + cls;
+  fb.textContent = text;
+  if(cls === "err"){
+    fb.classList.add("shake");
+    setTimeout(function(){ fb.classList.remove("shake"); }, 450);
+  }
 }
-
-/* ---------- Вкладки ---------- */
 
 function switchTab(name){
   currentTab = name;
+  window.__check = null;
   var btns = document.querySelectorAll("nav [data-tab]");
   for(var i = 0; i < btns.length; i++){
     btns[i].classList.toggle("active", btns[i].getAttribute("data-tab") === name);
@@ -501,7 +466,7 @@ function switchTab(name){
   if(name === "theory") renderTheory(app);
   else if(name === "tasks") renderTrainer(app);
   else renderQuiz(app);
-  window.scrollTo(0, 0);
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 /* ---------- Теория ---------- */
@@ -527,9 +492,9 @@ function renderTheory(app){
     var card = document.createElement("div");
     card.className = "card";
     card.id = THEORY[j].id;
-    card.style.animationDelay = (j * 0.07) + "s";
+    card.style.animationDelay = (0.07*j) + "s";
     var h = document.createElement("h2");
-    h.textContent = THEORY[j].title;
+    h.textContent = (j+1) + ". " + THEORY[j].title;
     card.appendChild(h);
     var body = document.createElement("div");
     body.innerHTML = THEORY[j].html;
@@ -580,10 +545,9 @@ function renderTrainer(){
   var intro = document.createElement("div");
   intro.className = "card";
   intro.innerHTML =
-    "<p>Отвечайте на задания — за каждое решённое даётся <b>10 XP</b>, серия правильных ответов растёт 🔥, " +
-    "а за уровни начисляются звания 🏅. Прогресс сохраняется даже после перезагрузки страницы. " +
-    "У заданий с кнопкой «Другой вариант» числа меняются при каждом повторе — проходить их можно много раз. " +
-    "Подсказка появляется автоматически после двух неудачных попыток.</p>";
+    "<p>Отвечайте на задания — правильные ответы отмечаются галочкой, прогресс сохраняется даже после перезагрузки страницы. " +
+    "У заданий с кнопкой «Другой вариант» числа меняются при каждом повторе — проходить их можно много раз.</p>" +
+    "<p><b>Подсказки:</b> Ctrl+Enter — быстрая проверка ответа. После двух неудачных попыток подсказка придёт автоматически. 🔥 Серия — количество верных ответов подряд: обрывается при ошибке. Не бойтесь ошибаться — на ошибках и учимся.</p>";
   app.appendChild(intro);
 
   var chips = buildChips();
@@ -621,20 +585,6 @@ function mkButtons(card, defs){
   }
 }
 
-function showFeedback(fb, cls, text){
-  fb.className = "feedback " + cls;
-  fb.textContent = text;
-}
-
-function shakeCard(fb){
-  var card = fb.closest(".card");
-  if(!card) return;
-  card.classList.remove("shake");
-  void card.offsetWidth;
-  card.classList.add("shake");
-  setTimeout(function(){ card.classList.remove("shake"); }, 450);
-}
-
 function nextUnsolved(task){
   var idx = TASKS.findIndex(function(t){ return t.id === task.id; });
   for(var i = idx + 1; i < TASKS.length; i++){
@@ -645,9 +595,7 @@ function nextUnsolved(task){
 
 function renderTask(task, card){
   card.innerHTML = "";
-  card.classList.remove("task-anim");
-  void card.offsetWidth;
-  card.classList.add("task-anim");
+  window.__check = null;
   var h = document.createElement("h3");
   h.textContent = task.title + (solved.has(task.id) ? "  ✓" : "");
   card.appendChild(h);
@@ -660,8 +608,6 @@ function renderTask(task, card){
   else buildPredict(task, card);
 }
 
-/* --- Предсказание вывода --- */
-
 function buildPredict(task, card){
   var v = getVariant(task);
   var pre = document.createElement("pre");
@@ -672,9 +618,6 @@ function buildPredict(task, card){
   var ta = document.createElement("textarea");
   ta.rows = Math.max(2, v.expected.length);
   ta.placeholder = "Вывод программы — по одному значению на строку";
-  ta.addEventListener("keydown", function(e){
-    if(e.key === "Enter" && (e.ctrlKey || e.metaKey)) checkPredict(task, ta, fb);
-  });
   card.appendChild(ta);
 
   var fb = mkFeedback(card);
@@ -689,6 +632,8 @@ function buildPredict(task, card){
       } } : null,
     { label: "Разбор", cls: "ghost", fn: function(){ showFeedback(fb, "info", "Разбор: " + task.explanation); } }
   ]);
+
+  window.__check = function(){ checkPredict(task, ta, fb); };
 }
 
 function checkPredict(task, ta, fb){
@@ -719,8 +664,6 @@ function checkPredict(task, ta, fb){
   }
   succeed(task, fb);
 }
-
-/* --- Заполнение пропусков --- */
 
 function buildFill(task, card){
   var parts = task.code.split(/@(\d+)@/);
@@ -759,6 +702,7 @@ function buildFill(task, card){
     { label: "Подсказка", cls: "ghost", fn: function(){ showFeedback(fb, "info", "Подсказка: " + task.hint); } },
     { label: "Разбор", cls: "ghost", fn: function(){ showFeedback(fb, "info", "Разбор: " + task.explanation); } }
   ]);
+  window.__check = function(){ checkFill(task, inputs, outInp, fb); };
 }
 
 function checkFill(task, inputs, outInp, fb){
@@ -782,8 +726,6 @@ function checkFill(task, inputs, outInp, fb){
   succeed(task, fb);
 }
 
-/* --- Выбор варианта --- */
-
 function buildChoice(task, card){
   var opts = document.createElement("div");
   opts.className = "options";
@@ -802,22 +744,24 @@ function buildChoice(task, card){
   card.appendChild(opts);
 
   var fb = mkFeedback(card);
+  var check = function(){
+    var chosen = opts.querySelector("input:checked");
+    if(!chosen){ showFeedback(fb, "info", "Сначала выберите вариант."); return; }
+    if(parseInt(chosen.value, 10) === task.correct) succeed(task, fb);
+    else {
+      showFeedback(fb, "err", "Не то. Подумайте ещё раз и попробуйте другой вариант.");
+      failFeedback(fb, task);
+    }
+  };
   mkButtons(card, [
-    { label: "Проверить", cls: "primary", fn: function(){
-        var chosen = opts.querySelector("input:checked");
-        if(!chosen){ showFeedback(fb, "info", "Сначала выберите вариант."); return; }
-        if(parseInt(chosen.value, 10) === task.correct) succeed(task, fb);
-        else {
-          showFeedback(fb, "err", "Не то. Подумайте ещё раз и попробуйте другой вариант.");
-          failFeedback(fb, task);
-        }
-      } },
+    { label: "Проверить", cls: "primary", fn: check },
     { label: "Подсказка", cls: "ghost", fn: function(){ showFeedback(fb, "info", "Подсказка: " + task.hint); } },
     { label: "Разбор", cls: "ghost", fn: function(){ showFeedback(fb, "info", "Разбор: " + task.explanation); } }
   ]);
+  window.__check = check;
 }
 
-/* --- Итоговый тест --- */
+/* ---------- Итоговый тест ---------- */
 
 function renderQuiz(app){
   var card = document.createElement("div");
@@ -855,7 +799,7 @@ function renderQuiz(app){
   var btn = document.createElement("button");
   btn.className = "btn primary";
   btn.textContent = "Проверить тест";
-  btn.onclick = function(){
+  var checkQuiz = function(){
     var score = 0, wrong = [];
     QUIZ.questions.forEach(function(q, qi){
       var chosen = card.querySelector('input[name="quiz_q' + qi + '"]:checked');
@@ -863,41 +807,33 @@ function renderQuiz(app){
       else wrong.push((qi + 1) + ". " + q.q + "\nПравильный ответ: " + q.options[q.correct]);
     });
     if(score >= QUIZ.passScore){
-      var oldLvl = levelName(solved.size * 10);
-      if(!solved.has("quiz")) streak++;
       solved.add("quiz");
       saveSolved();
-      confetti();
       updateProgress();
-      levelUpCheck(oldLvl);
+      confetti(90);
       showFeedback(fb, "ok", "Тест сдан! Результат: " + score + " из " + QUIZ.questions.length + ".\n\n" + (wrong.length ? "Разбор ошибок:\n" + wrong.join("\n") : "Все ответы верные!"));
     } else {
-      streak = 0;
       showFeedback(fb, "err", "Результат: " + score + " из " + QUIZ.questions.length + ". Нужно минимум " + QUIZ.passScore + ". Разбор ошибок:\n" + wrong.join("\n") + "\n\nВернитесь к теории и попробуйте снова.");
     }
     updateProgress();
   };
+  btn.onclick = checkQuiz;
+  window.__check = checkQuiz;
   card.appendChild(btn);
   app.appendChild(card);
 }
 
-/* --- Проверка: успех и неудача --- */
+/* ---------- Успех и неудача ---------- */
 
 function succeed(task, fb){
-  var wasNew = !solved.has(task.id);
-  var oldLvl = levelName(solved.size * 10);
-  if(wasNew) streak++;
-  if(streak > bestStreak){
-    bestStreak = streak;
-    localStorage.setItem("pytypes_best", String(bestStreak));
-  }
   solved.add(task.id);
   saveSolved();
+  streak++;
+  localStorage.setItem("pytypes_streak", String(streak));
   updateProgress();
-  if(wasNew) confetti();
-  showFeedback(fb, "ok", "Верно! 🎉\n\n" + task.explanation + "\n\n🔥 Серия: " + streak + (streak >= 3 ? " — не останавливайся!" : ""));
+  showFeedback(fb, "ok", "Верно! 🎉\n\n" + task.explanation);
+  confetti(45);
   updateChips();
-  levelUpCheck(oldLvl);
   var nt = nextUnsolved(task);
   if(nt){
     var nb = document.createElement("button");
@@ -910,15 +846,33 @@ function succeed(task, fb){
 
 function failFeedback(fb, task){
   streak = 0;
+  localStorage.setItem("pytypes_streak", "0");
   updateProgress();
-  shakeCard(fb);
   attempts[task.id] = (attempts[task.id] || 0) + 1;
   if(attempts[task.id] >= 2){
     fb.textContent += "\n\nПодсказка: " + task.hint;
   }
 }
 
-/* --- Инициализация --- */
+/* ---------- Инициализация ---------- */
+
+var savedTheme = localStorage.getItem("pytypes_theme") || "light";
+document.documentElement.setAttribute("data-theme", savedTheme);
+$("themeBtn").textContent = savedTheme === "dark" ? "☀️" : "🌙";
+$("themeBtn").onclick = function(){
+  var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  var next = cur === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  localStorage.setItem("pytypes_theme", next);
+  $("themeBtn").textContent = next === "dark" ? "☀️" : "🌙";
+};
+
+document.addEventListener("keydown", function(e){
+  if((e.ctrlKey || e.metaKey) && e.key === "Enter" && window.__check){
+    e.preventDefault();
+    window.__check();
+  }
+});
 
 var tabButtons = document.querySelectorAll("nav [data-tab]");
 for(var tb = 0; tb < tabButtons.length; tb++){
@@ -927,25 +881,18 @@ for(var tb = 0; tb < tabButtons.length; tb++){
   })(tabButtons[tb]);
 }
 
-$("themeBtn").onclick = function(){
-  applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
-};
-
-var cvsEl = document.createElement("canvas");
-cvsEl.id = "confetti";
-document.body.appendChild(cvsEl);
-
 $("resetBtn").onclick = function(){
   if(confirm("Сбросить весь прогресс?")){
     solved.clear();
-    streak = 0;
     saveSolved();
+    streak = 0;
+    localStorage.setItem("pytypes_streak", "0");
     updateProgress();
     switchTab(currentTab);
   }
 };
 
-applyTheme(localStorage.getItem("pytypes_theme") || "dark");
+var solved = loadSet();
 updateProgress();
 switchTab("theory");
 </script>
