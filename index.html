@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python-тренажёр: базовые типы данных</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#eef1f7;color:#1f2430}
+header{background:#fff;padding:16px 20px;box-shadow:0 1px 4px rgba(0,0,0,.08);position:sticky;top:0;z-index:5}
+h1{font-size:1.25rem;margin:0 0 8px}
+.progress{height:10px;background:#e3e6ef;border-radius:6px;overflow:hidden;margin-bottom:6px}
+#bar{height:100%;background:linear-gradient(90deg,#6366f1,#22c55e);width:0;transition:width .4s}
+#barText{font-size:.8rem;color:#555}
+nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+nav button{border:1px solid #d7dbe8;background:#f4f6fb;border-radius:20px;padding:6px 14px;cursor:pointer;font-size:.9rem}
+nav button.active{background:#4f46e5;color:#fff;border-color:#4f46e5}
+nav .reset{border:none;background:none;color:#8a90a3;font-size:.78rem;margin-left:auto;text-decoration:underline;cursor:pointer}
+main{max-width:860px;margin:20px auto;padding:0 16px}
+.card{background:#fff;border-radius:14px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.07);margin-bottom:16px}
+h2{margin-top:0}
+pre.code,pre{font-family:ui-monospace,Consolas,"Courier New",monospace;background:#0f172a;color:#e2e8f0;padding:14px;border-radius:10px;overflow-x:auto;font-size:.92rem;line-height:1.55;white-space:pre}
+.out{background:#e7f8ee;border:1px solid #bfe8cf;color:#14532d;padding:10px 12px;border-radius:10px;font-family:ui-monospace,monospace;white-space:pre-wrap;margin-top:8px}
+.reveal-btn{margin-top:8px;border:1px solid #cbd2e0;background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:.85rem}
+.fillbox{font-family:ui-monospace,Consolas,monospace;background:#0f172a;color:#e2e8f0;padding:14px;border-radius:10px;overflow-x:auto;font-size:.92rem;line-height:1.9;white-space:pre-wrap}
+input.blank{font-family:ui-monospace,Consolas,monospace;border:2px solid #e0c869;background:#fff8e1;border-radius:6px;padding:3px 8px;font-size:.9rem;min-width:80px;color:#1f2430}
+textarea{font-family:ui-monospace,Consolas,monospace;border:1px solid #cbd2e0;border-radius:8px;padding:8px;font-size:.95rem;width:100%;min-height:80px;resize:vertical}
+.btn{border:none;border-radius:10px;padding:9px 16px;cursor:pointer;font-size:.95rem;margin:10px 8px 0 0}
+.btn.primary{background:#4f46e5;color:#fff}
+.btn.ghost{background:#eef0f7;color:#333}
+.feedback{margin-top:12px;padding:12px;border-radius:10px;display:none;white-space:pre-wrap}
+.feedback.ok{display:block;background:#e7f8ee;border:1px solid #bfe8cf}
+.feedback.err{display:block;background:#fdecec;border:1px solid #f5c2c2}
+.feedback.info{display:block;background:#eef2ff;border:1px solid #c7d2fe}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1px solid #d7dbe8;border-radius:16px;padding:5px 12px;background:#fff;cursor:pointer;font-size:.85rem}
+.chip.active{background:#4f46e5;color:#fff;border-color:#4f46e5}
+.chip.done{border-color:#22c55e;background:#f2fbf5}
+.options label{display:block;padding:10px;border:1px solid #e2e6f0;border-radius:10px;margin-bottom:8px;cursor:pointer}
+.options label:hover{border-color:#4f46e5}
+.qnum{font-weight:600;margin:18px 0 8px}
+.errline{color:#b91c1c}
+@media(max-width:600px){main{padding:0 10px}.card{padding:14px}h1{font-size:1.05rem}}
+footer{max-width:860px;margin:30px auto;padding:0 16px 30px;color:#8a90a3;font-size:.8rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>&#128013; Python-тренажёр: базовые типы данных</h1>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="barText"></div>
+  <nav>
+    <button data-tab="theory" class="active">Теория</button>
+    <button data-tab="tasks">Тренажёр</button>
+    <button data-tab="quiz">Итоговый тест</button>
+    <button id="resetBtn" class="reset">Сбросить прогресс</button>
+  </nav>
+</header>
+<main id="app"></main>
+<footer>Учебный проект: интерактивный тренажёр по модулю 1 «Переменные и типы». Прогресс сохраняется локально в браузере.</footer>
+<script>
+"use strict";
+
+/* =========================================================
+   СОДЕРЖАНИЕ (данные). Здесь только контент: теория, задания,
+   тест. Логика интерфейса — ниже, отдельно.
+   ========================================================= */
+
+var THEORY = [
+{
+ id: "s1",
+ title: "Переменные и типы",
+ html:
+  "<p><b>Переменная</b> — это имя, связанное со значением. Знак = — это не «равно», как в математике, а присваивание: справа вычисляется значение, слева даётся имя.</p>" +
+  "<pre class='code'>name = \"Аня\"\nage = 15\nprice = 3.14\nis_ready = True</pre>" +
+  "<p>У каждого значения есть <b>тип</b>. Четыре базовых типа: <b>int</b> — целые числа, <b>float</b> — дробные, <b>str</b> — строки, <b>bool</b> — логические значения (True и False). Узнать тип можно функцией type():</p>" +
+  "<div class='demo'><pre class='code'>print(type(15))\nprint(type(3.14))\nprint(type(\"Аня\"))\nprint(type(True))</pre><button class='reveal-btn'>Показать вывод</button><div class='out' hidden>&lt;class 'int'&gt;\n&lt;class 'float'&gt;\n&lt;class 'str'&gt;\n&lt;class 'bool'&gt;</div></div>" +
+  "<p>Имена переменных пишут латиницей, без пробелов, не начиная с цифры. Регистр важен: <code>Age</code> и <code>age</code> — две разные переменные.</p>"
+},
+{
+ id: "s2",
+ title: "Числа: int и float",
+ html:
+  "<p><b>int</b> — целые числа (7, 0, -42), <b>float</b> — дробные. Дробное число записывается через точку: 3.14, а не 3,14.</p>" +
+  "<p>Основные операции: + - * (как в математике), / — обычное деление, // — целая часть, % — остаток, ** — степень.</p>" +
+  "<div class='demo'><pre class='code'>print(7 + 3)    # 10\nprint(7 - 3)    # 4\nprint(7 * 3)    # 21\nprint(7 / 2)    # 3.5 — обычное деление\nprint(7 // 2)   # 3 — целая часть\nprint(7 % 2)    # 1 — остаток\nprint(2 ** 10)  # 1024 — степень</pre><button class='reveal-btn'>Показать вывод</button><div class='out' hidden>10\n4\n21\n3.5\n3\n1\n1024</div></div>" +
+  "<p>Оператор <code>/</code> всегда возвращает float, даже если делится нацело: 8 / 2 даст 2.0.</p>" +
+  "<div class='demo'><pre class='code'>print(0.1 + 0.2)</pre><button class='reveal-btn'>Показать вывод</button><div class='out' hidden>0.30000000000000004</div></div>" +
+  "<p>Это не баг Python, а свойство двоичного представления дробных чисел — про него полезно знать заранее.</p>"
+},
+{
+ id: "s3",
+ title: "Строки: str",
+ html:
+  "<p><b>str</b> — текст в кавычках (одинарных или двойных). Строки можно склеивать знаком + и повторять знаком *.</p>" +
+  "<div class='demo'><pre class='code'>print(\"Py\" + \"thon\")   # склейка\nprint(\"ha\" * 3)       # повтор\nprint(len(\"Python\"))  # длина строки</pre><button class='reveal-btn'>Показать вывод</button><div class='out' hidden>Python\nhahaha\n6</div></div>" +
+  "<p><b>f-строка</b> — удобный способ вставить значения переменных в текст. Перед кавычками ставится буква f, а выражения пишутся в фигурных скобках:</p>" +
+  "<div class='demo'><pre class='code'>name = \"Аня\"\nage = 15\nprint(f\"Меня зовут {name}, мне {age} лет\")</pre><button class='reveal-btn'>Показать вывод</button><div class='out' hidden>Меня зовут Аня, мне 15 лет</div></div>"
+},
+{
+ id: "s4",
+ title: "Логический тип: bool",
+ html:
+  "<p><b>bool</b> — всего два значения: True и False. Они получаются из сравнений и используются в условиях.</p>" +
+  "<div class='demo'><pre class='code'>print(5 > 3)           # True\nprint(2 == 3)          # False\nprint(3 != 3)          # False\nprint(True and False)  # False\nprint(True or False)   # True\nprint(not True)        # False</pre><button class='reveal-btn'>Показать вывод</button><div class='out' hidden>True\nFalse\nFalse\nFalse\nTrue\nFalse</div></div>" +
+  "<p>Функция bool() превращает значение в True или False. «Пустые» значения — 0 и пустая строка \"\" — дают False, всё остальное — True:</p>" +
+  "<div class='demo'><pre class='code'>print(bool(0))       # False\nprint(bool(42))      # True\nprint(bool(\"\"))      # False\nprint(bool(\"0\"))     # True — это непустая строка!\nprint(bool(\"False\")) # True — и это тоже</pre><button class='reveal-btn'>Показать вывод</button><div class='out' hidden>False\nTrue\nFalse\nTrue\nTrue</div></div>"
+},
+{
+ id: "s5",
+ title: "Преобразование типов и input()",
+ html:
+  "<p>Функции <b>int()</b>, <b>float()</b> и <b>str()</b> превращают значение в нужный тип:</p>" +
+  "<div class='demo'><pre class='code'>print(int(\"42\") + 1)    # 43\nprint(float(\"2.5\") * 2) # 5.0\nprint(str(42) + \"!\")    # 42!</pre><button class='reveal-btn'>Показать вывод</button><div class='out' hidden>43\n5.0\n42!</div></div>" +
+  "<p><b>input()</b> всегда возвращает строку — даже если пользователь ввёл цифры. Поэтому перед арифметикой результат нужно преобразовать:</p>" +
+  "<div class='demo'><pre class='code'>age = input(\"Возраст: \")   # ввели 15\nprint(age + 1)             # TypeError!\nprint(int(age) + 1)        # 16 — так правильно</pre><button class='reveal-btn'>Показать вывод</button><div class='out' hidden>TypeError: can only concatenate str (not "int") to str\n16</div></div>" +
+  "<p><b>Важно:</b> int(\"3.5\") вызовет ошибку ValueError — int() не умеет превращать строку с точкой в целое число. Нужно сначала float(\"3.5\"), а уже потом при необходимости int(float(\"3.5\")).</p>"
+},
+{
+ id: "s6",
+ title: "Типичные ошибки",
+ html:
+  "<ul>" +
+  "<li><code>\"5\" + 2</code> — TypeError: строку и число складывать нельзя. Решение: int(\"5\") + 2 или \"5\" + str(2).</li>" +
+  "<li><b>input() без преобразования</b> — любой ввод это строка; даже «15 < 16» со строками сравнит их как текст.</li>" +
+  "<li><code>int(\"3.5\")</code> — ValueError: строку с точкой нельзя напрямую превратить в целое.</li>" +
+  "<li><b>= и ==</b> — знак = присваивает значение, знак == сравнивает.</li>" +
+  "<li><b>Пропущенные кавычки</b> — print(Привет) без кавычек ищет переменную с именем Привет и падает с NameError.</li>" +
+  "</ul>" +
+  "<p>Читая сообщение об ошибке, смотрите на последнюю строку: там тип ошибки и краткое объяснение, а выше — номер строки, где она произошла.</p>"
+}
+];
+
+var GENERATORS = {
+  // Случайные числа для повторного прохождения
+  sumdiff: function(){
+    var a = rnd(2,9), b = rnd(2,9);
+    return { code: "a = " + a + "\nb = " + b + "\nprint(a + b)\nprint(a - b)", expected: [a+b, a-b] };
+  },
+  divmod: function(){
+    var b = rnd(2,9), m = rnd(2,12), r = rnd(0, b-1), a = b*m + r;
+    return { code: "a = " + a + "\nb = " + b + "\nprint(a / b)\nprint(a // b)\nprint(a % b)", expected: [a/b, m, r] };
+  },
+  boolex: function(){
+    var x = rnd(1,20);
+    return { code: "x = " + x + "\nprint(x > 10)\nprint(bool(0))\nprint(bool(\"False\"))", expected: [x > 10 ? "True" : "False", "False", "True"] };
+  },
+  trace: function(){
+    var a0 = rnd(2,9);
+    return { code: "a = " + a0 + "\na = a + 2\nb = a * 3\na = b - a\nprint(a)", expected: [2*(a0+2)] };
+  },
+  fstring: function(){
+    var names = ["Аня","Олег","Марина","Пётр","Соня"];
+    var n = names[rnd(0, names.length-1)], age = rnd(12,18);
+    return { code: "name = \"" + n + "\"\nage = " + age + "\nprint(f\"Меня зовут {name}, мне {age} лет\")", expected: ["Меня зовут " + n + ", мне " + age + " лет"] };
+  },
+  word: function(){
+    var words = ["Python","Alisa","Code","Nova","Brain","Data"];
+    var w = words[rnd(0, words.length-1)];
+    return { code: "word = \"" + w + "\"\nprint(word * 2)\nprint(len(word))", expected: [w+w, String(w.length)] };
+  }
+};
+
+var TASKS = [
+{
+ id: "t1", kind: "predict", gen: "sumdiff", title: "Числа: сложение и вычитание",
+ prompt: "Что напечатает программа? Введите каждый вывод с новой строки.",
+ hint: "Подставьте числа вместо переменных и посчитайте каждую строку отдельно.",
+ explanation: "Операции + и - работают как в математике. У чисел одного типа результат сохраняет тип: int + int даёт int."
+},
+{
+ id: "t2", kind: "predict", title: "Строка или число?",
+ prompt: "Что напечатает программа? Введите каждый вывод с новой строки.",
+ code: "print(\"2\" + \"3\")\nprint(2 + 3)",
+ expected: ["23", "5"],
+ hint: "Кавычки превращают цифры в строку. Подумайте, что значит «сложить» две строки.",
+ explanation: "\"2\" — это строка, а не число. Для строк + означает склейку: \"2\" + \"3\" = \"23\". А числа 2 и 3 складываются математически: получается 5."
+},
+{
+ id: "t3", kind: "fill", title: "Ошибка: input() возвращает строку",
+ prompt: "Программа падает с TypeError: can only concatenate str (not \"int\") to str. Исправьте строку: впишите в пропуск функцию преобразования типа.",
+ code: "age = input(\"Возраст: \")\nnext_year = @0@(age) + 1\nprint(next_year)",
+ blanks: [["int"]],
+ hint: "input() всегда возвращает строку (str). Чтобы считать возраст числом, строку нужно преобразовать.",
+ explanation: "input() всегда возвращает str, даже если пользователь ввёл цифры. \"15\" + 1 — попытка сложить строку и число, отсюда TypeError. int(age) превращает строку в целое число: при вводе 15 программа напечатает 16."
+},
+{
+ id: "t4", kind: "fill", title: "Преобразование строк в числа",
+ prompt: "Впишите функции преобразования типа так, чтобы программа напечатала результат умножения.",
+ code: "a = @0@(\"15\")    # должно стать целым числом\nb = @1@(\"2.5\")   # должно стать дробным числом\nprint(a * b)",
+ blanks: [["int"], ["float"]],
+ hint: "Для целого числа нужна одна функция, для дробного — другая. Обе принимают строку.",
+ explanation: "int(\"15\") даёт число 15, float(\"2.5\") — число 2.5. Тогда a * b = 37.5. Без преобразования умножались бы строки — а строку на строку умножать нельзя."
+},
+{
+ id: "t5", kind: "predict", gen: "divmod", title: "Деление: /, // и %",
+ prompt: "Что напечатает программа? Введите каждый вывод с новой строки.",
+ hint: "Обычное деление всегда даёт float. // — целая часть деления, % — остаток.",
+ explanation: "Оператор / всегда возвращает float, даже если делится нацело. // отбрасывает дробную часть, % даёт остаток. Например: 7 / 2 = 3.5, 7 // 2 = 3, 7 % 2 = 1."
+},
+{
+ id: "t6", kind: "predict", gen: "word", title: "Строки: повтор и длина",
+ prompt: "Что напечатает программа? Введите каждый вывод с новой строки.",
+ hint: "Строку можно «умножить» на целое число — она повторится. len() считает символы.",
+ explanation: "Оператор * со строкой и целым числом повторяет строку нужное число раз. len() возвращает количество символов в строке."
+},
+{
+ id: "t7", kind: "predict", gen: "boolex", title: "Логический тип: ловушка",
+ prompt: "Что напечатает программа? Введите каждый вывод с новой строки.",
+ hint: "Результат сравнения — bool. Что вернёт bool() для числа 0? А для непустой строки? Учтите: \"False\" — это строка из 5 символов.",
+ explanation: "Сравнение x > 10 даёт True или False. bool(0) — False: ноль «пустой». А bool(\"False\") — True: это непустая строка, её содержимое не важно."
+},
+{
+ id: "t8", kind: "fill", title: "Ошибка: строка + число",
+ prompt: "Программа падает с ошибкой TypeError. Впишите функцию преобразования типа, чтобы всё заработало.",
+ code: "print(\"Сумма: \" + @0@(5))",
+ blanks: [["str"]],
+ hint: "Нужно превратить число 5 в строку.",
+ explanation: "Складывать строку и число Python не умеет: \"Сумма: \" + 5 — это TypeError. str(5) даёт \"5\", и склейка проходит: печатается «Сумма: 5»."
+},
+{
+ id: "t9", kind: "predict", gen: "trace", title: "Пошаговое исполнение",
+ prompt: "Что напечатает программа? Введите ответ одной строкой.",
+ hint: "Выполняйте строки по очереди и записывайте, чему равно a на каждом шаге.",
+ explanation: "Сначала a увеличивается на 2. Затем b становится втрое больше a. В конце из b вычитается старое значение a — получается удвоенное значение a."
+},
+{
+ id: "t10", kind: "fill", title: "Какой это тип?",
+ prompt: "Впишите в комментарии, какой тип у каждого значения.",
+ code: "print(type(7).__name__)      # @0@\nprint(type(7.5).__name__)    # @1@\nprint(type(\"7\").__name__)    # @2@\nprint(type(7 > 3).__name__)  # @3@",
+ blanks: [["int"], ["float"], ["str"], ["bool"]],
+ hint: "Кавычки делают значение строкой. Точка делает число дробным. Результат сравнения — логическое значение.",
+ explanation: "7 — целое (int), 7.5 — дробное (float), \"7\" — строка (str), 7 > 3 — логическое значение (bool). Одна и та же цифра 7 может быть числом или строкой — от этого зависят допустимые операции."
+},
+{
+ id: "t11", kind: "predict", gen: "fstring", title: "f-строки",
+ prompt: "Что напечатает программа? Введите вывод одной строкой.",
+ hint: "В f-строке выражения в фигурных скобках заменяются значениями переменных.",
+ explanation: "f-строка подставляет значения переменных вместо {name} и {age}. Буква f перед кавычками обязательна."
+},
+{
+ id: "t12", kind: "fill", title: "Ошибка: строка умножить на строку",
+ prompt: "Строка print(n * m) падает с TypeError. Впишите преобразование типа, чтобы код заработал. Затем ответьте, что напечатает исправленная программа.",
+ code: "n = \"10\"\nm = \"3\"\nprint(n * @0@(m))",
+ blanks: [["int"]],
+ extra: { label: "Что теперь напечатает исправленная программа?", expected: "101010" },
+ hint: "Python умеет умножать строку на целое число. Что получится, если строку \"10\" повторить три раза?",
+ explanation: "\"10\" * \"3\" — строку на строку умножать нельзя, отсюда TypeError. После int(m) получится \"10\" * 3 — повтор строки: 101010, а не 30! Умножение строки на число повторяет её."
+},
+{
+ id: "t13", kind: "choice", title: "Что возвращает input()?",
+ question: "Что возвращает функция input()?",
+ options: ["число, если введены цифры", "всегда строку (str)", "зависит от введённого текста", "None"],
+ correct: 1,
+ hint: "Проверьте: что произойдёт, если результат input() сразу использовать в арифметике?",
+ explanation: "input() всегда возвращает str. Чтобы получить число, результат нужно преобразовать: int(input()) или float(input())."
+}
+];
+
+var QUIZ = {
+ passScore: 5,
+ questions: [
+  { q: "Чему равно 17 / 5?", options: ["3 (без дробной части)", "3.4", "ошибка TypeError", "4.2"], correct: 1 },
+  { q: "Что произойдёт при выполнении \"5\" + 2?", options: ["получится число 7", "получится строка \"52\"", "TypeError — строку и число сложить нельзя", "вернётся None"], correct: 2 },
+  { q: "Что вернёт int(\"3.5\")?", options: ["3.5", "3", "4", "ошибку ValueError"], correct: 3 },
+  { q: "Чему равно \"ab\" * 3?", options: ["ab3", "ababab", "ab ab ab", "ошибку TypeError"], correct: 1 },
+  { q: "Чему равно bool(\"\")?", options: ["True", "False", "ошибку TypeError", "пустую строку"], correct: 1 },
+  { q: "Какой тип у результата выражения 7 // 2?", options: ["float", "str", "int", "bool"], correct: 2 }
+ ]
+};
+
+/* =========================================================
+   ЛОГИКА ИНТЕРФЕЙСА. Содержание выше не меняется.
+   ========================================================= */
+
+var currentTab = "theory";
+var currentTaskId = TASKS[0].id;
+var variants = {};   // текущие варианты заданий со случайными числами
+var attempts = {};   // число неудачных попыток по заданиям
+var chipsEl = null;  // панель выбора заданий (обновляется без перерисовки карточки)
+
+function $(id){ return document.getElementById(id); }
+
+function rnd(min, max){
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function normalize(s){
+  return String(s)
+    .trim()
+    .replace(/\s+/g, " ")
+    .replace(/,/g, ".")
+    .replace(/^["'](.*)["']$/, "$1")
+    .toLowerCase();
+}
+
+function loadSet(){
+  try { return new Set(JSON.parse(localStorage.getItem("pytypes_solved") || "[]")); }
+  catch(e){ return new Set(); }
+}
+function saveSolved(){
+  localStorage.setItem("pytypes_solved", JSON.stringify(Array.from(solved)));
+}
+function updateProgress(){
+  var total = TASKS.length + 1; // задания + итоговый тест
+  var p = Math.round(solved.size / total * 100);
+  $("bar").style.width = p + "%";
+  $("barText").textContent = "Прогресс: " + solved.size + " из " + total + " (" + p + "%)";
+}
+
+function switchTab(name){
+  currentTab = name;
+  var btns = document.querySelectorAll("nav [data-tab]");
+  for(var i = 0; i < btns.length; i++){
+    btns[i].classList.toggle("active", btns[i].getAttribute("data-tab") === name);
+  }
+  var app = $("app");
+  app.innerHTML = "";
+  if(name === "theory") renderTheory(app);
+  else if(name === "tasks") renderTrainer(app);
+  else renderQuiz(app);
+  window.scrollTo(0, 0);
+}
+
+/* ---------- Теория ---------- */
+
+function renderTheory(app){
+  var chips = document.createElement("div");
+  chips.className = "chips";
+  for(var i = 0; i < THEORY.length; i++){
+    var c = document.createElement("button");
+    c.className = "chip";
+    c.textContent = THEORY[i].title;
+    (function(sec){
+      c.onclick = function(){
+        var target = $(sec);
+        if(target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+    })(THEORY[i].id);
+    chips.appendChild(c);
+  }
+  app.appendChild(chips);
+
+  for(var j = 0; j < THEORY.length; j++){
+    var card = document.createElement("div");
+    card.className = "card";
+    card.id = THEORY[j].id;
+    var h = document.createElement("h2");
+    h.textContent = THEORY[j].title;
+    card.appendChild(h);
+    var body = document.createElement("div");
+    body.innerHTML = THEORY[j].html;
+    card.appendChild(body);
+    app.appendChild(card);
+  }
+}
+
+// Кнопки «Показать вывод» в теории — одна общая обработка
+document.addEventListener("click", function(e){
+  var t = e.target;
+  if(t && t.classList && t.classList.contains("reveal-btn")){
+    var out = t.nextElementSibling;
+    if(out && out.classList.contains("out")){
+      out.hidden = !out.hidden;
+      t.textContent = out.hidden ? "Показать вывод" : "Скрыть вывод";
+    }
+  }
+});
+
+/* ---------- Тренажёр ---------- */
+
+function buildChips(){
+  var chips = document.createElement("div");
+  chips.className = "chips";
+  for(var i = 0; i < TASKS.length; i++){
+    var chip = document.createElement("button");
+    chip.className = "chip" + (solved.has(TASKS[i].id) ? " done" : "") + (TASKS[i].id === currentTaskId ? " active" : "");
+    chip.textContent = (i + 1) + ". " + TASKS[i].title + (solved.has(TASKS[i].id) ? " ✓" : "");
+    (function(id){
+      chip.onclick = function(){ currentTaskId = id; renderTrainer(); };
+    })(TASKS[i].id);
+    chips.appendChild(chip);
+  }
+  return chips;
+}
+
+function updateChips(){
+  if(!chipsEl) return;
+  chipsEl.innerHTML = "";
+  var fresh = buildChips();
+  while(fresh.firstChild) chipsEl.appendChild(fresh.firstChild);
+}
+
+function renderTrainer(){
+  var app = $("app");
+  app.innerHTML = "";
+
+  var intro = document.createElement("div");
+  intro.className = "card";
+  intro.innerHTML =
+    "<p>Отвечайте на задания — правильные ответы отмечаются галочкой, прогресс сохраняется даже после перезагрузки страницы. " +
+    "У заданий с кнопкой «Другой вариант» числа меняются при каждом повторе — проходить их можно много раз.</p>";
+  app.appendChild(intro);
+
+  var chips = buildChips();
+  app.appendChild(chips);
+  chipsEl = chips;
+
+  var card = document.createElement("div");
+  card.className = "card";
+  app.appendChild(card);
+  renderTask(taskById(currentTaskId), card);
+}
+
+function getVariant(task){
+  if(!variants[task.id]){
+    variants[task.id] = task.gen ? GENERATORS[task.gen]() : { code: task.code, expected: task.expected };
+  }
+  return variants[task.id];
+}
+
+function mkFeedback(card){
+  var fb = document.createElement("div");
+  fb.className = "feedback";
+  card.appendChild(fb);
+  return fb;
+}
+
+function mkButtons(card, defs){
+  for(var i = 0; i < defs.length; i++){
+    if(!defs[i]) continue;
+    var b = document.createElement("button");
+    b.className = "btn " + defs[i].cls;
+    b.textContent = defs[i].label;
+    b.onclick = defs[i].fn;
+    card.appendChild(b);
+  }
+}
+
+function showFeedback(fb, cls, text){
+  fb.className = "feedback " + cls;
+  fb.textContent = text;
+}
+
+function nextUnsolved(task){
+  var idx = TASKS.findIndex(function(t){ return t.id === task.id; });
+  for(var i = idx + 1; i < TASKS.length; i++){
+    if(!solved.has(TASKS[i].id)) return TASKS[i];
+  }
+  return null;
+}
+
+function renderTask(task, card){
+  card.innerHTML = "";
+  var h = document.createElement("h3");
+  h.textContent = task.title + (solved.has(task.id) ? "  ✓" : "");
+  card.appendChild(h);
+  var p = document.createElement("p");
+  p.textContent = task.prompt;
+  card.appendChild(p);
+
+  if(task.kind === "choice") buildChoice(task, card);
+  else if(task.kind === "fill") buildFill(task, card);
+  else buildPredict(task, card);
+}
+
+/* --- Предсказание вывода --- */
+
+function buildPredict(task, card){
+  var v = getVariant(task);
+  var pre = document.createElement("pre");
+  pre.className = "code";
+  pre.textContent = v.code;
+  card.appendChild(pre);
+
+  var ta = document.createElement("textarea");
+  ta.rows = Math.max(2, v.expected.length);
+  ta.placeholder = "Вывод программы — по одному значению на строку";
+  card.appendChild(ta);
+
+  var fb = mkFeedback(card);
+
+  mkButtons(card, [
+    { label: "Проверить", cls: "primary", fn: function(){ checkPredict(task, ta, fb); } },
+    { label: "Подсказка", cls: "ghost", fn: function(){ showFeedback(fb, "info", "Подсказка: " + task.hint); } },
+    task.gen ? { label: "Другой вариант", cls: "ghost", fn: function(){
+        variants[task.id] = GENERATORS[task.gen]();
+        attempts[task.id] = 0;
+        renderTask(task, card);
+      } } : null,
+    { label: "Разбор", cls: "ghost", fn: function(){ showFeedback(fb, "info", "Разбор: " + task.explanation); } }
+  ]);
+}
+
+function checkPredict(task, ta, fb){
+  var exp = getVariant(task).expected;
+  var lines = ta.value.split("\n").map(function(x){ return x.trim(); });
+  while(lines.length && lines[lines.length - 1] === "") lines.pop();
+
+  if(lines.length !== exp.length){
+    showFeedback(fb, "err", "Ожидается ровно " + exp.length + " строк вывода — по одной на каждый print. Напишите, что именно печатает программа.");
+    failFeedback(fb, task);
+    return;
+  }
+  for(var i = 0; i < exp.length; i++){
+    if(typeof exp[i] === "number"){
+      var v = parseFloat(lines[i].replace(/,/g, "."));
+      if(isNaN(v) || Math.abs(v - exp[i]) > 0.01){
+        showFeedback(fb, "err", "Строка " + (i + 1) + ": здесь должно получиться число. Проверьте вычисления и попробуйте ещё раз.");
+        failFeedback(fb, task);
+        return;
+      }
+    } else {
+      if(normalize(lines[i]) !== normalize(String(exp[i]))){
+        showFeedback(fb, "err", "Строка " + (i + 1) + ": не совпадает. Попробуйте ещё раз.");
+        failFeedback(fb, task);
+        return;
+      }
+    }
+  }
+  succeed(task, fb);
+}
+
+/* --- Заполнение пропусков / исправление ошибок --- */
+
+function buildFill(task, card){
+  var parts = task.code.split(/@(\d+)@/);
+  var box = document.createElement("div");
+  box.className = "fillbox";
+  var inputs = [];
+  for(var i = 0; i < parts.length; i++){
+    if(i % 2 === 0){
+      var span = document.createElement("span");
+      span.textContent = parts[i];
+      box.appendChild(span);
+    } else {
+      var inp = document.createElement("input");
+      inp.className = "blank";
+      inp.setAttribute("data-blank", parts[i]);
+      box.appendChild(inp);
+      inputs.push({ index: parseInt(parts[i], 10), el: inp });
+    }
+  }
+  card.appendChild(box);
+
+  var outInp = null;
+  if(task.extra){
+    var lbl = document.createElement("p");
+    lbl.textContent = task.extra.label;
+    card.appendChild(lbl);
+    outInp = document.createElement("input");
+    outInp.className = "blank";
+    outInp.style.width = "60%";
+    card.appendChild(outInp);
+  }
+
+  var fb = mkFeedback(card);
+  mkButtons(card, [
+    { label: "Проверить", cls: "primary", fn: function(){ checkFill(task, inputs, outInp, fb); } },
+    { label: "Подсказка", cls: "ghost", fn: function(){ showFeedback(fb, "info", "Подсказка: " + task.hint); } },
+    { label: "Разбор", cls: "ghost", fn: function(){ showFeedback(fb, "info", "Разбор: " + task.explanation); } }
+  ]);
+}
+
+function checkFill(task, inputs, outInp, fb){
+  for(var i = 0; i < inputs.length; i++){
+    var ok = task.blanks[inputs[i].index].some(function(a){
+      return normalize(a) === normalize(inputs[i].el.value);
+    });
+    if(!ok){
+      showFeedback(fb, "err", "Одно из полей заполнено неверно. Проверьте пропуски и попробуйте ещё раз.");
+      failFeedback(fb, task);
+      return;
+    }
+  }
+  if(task.extra && outInp){
+    if(normalize(outInp.value) !== normalize(task.extra.expected)){
+      showFeedback(fb, "err", "Функция вписана верно, но вывод программы не совпадает. Подумайте, что именно напечатает print.");
+      failFeedback(fb, task);
+      return;
+    }
+  }
+  succeed(task, fb);
+}
+
+/* --- Выбор варианта --- */
+
+function buildChoice(task, card){
+  var opts = document.createElement("div");
+  opts.className = "options";
+  for(var i = 0; i < task.options.length; i++){
+    var label = document.createElement("label");
+    var radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = task.id;
+    radio.value = String(i);
+    label.appendChild(radio);
+    var span = document.createElement("span");
+    span.textContent = " " + task.options[i];
+    label.appendChild(span);
+    opts.appendChild(label);
+  }
+  card.appendChild(opts);
+
+  var fb = mkFeedback(card);
+  mkButtons(card, [
+    { label: "Проверить", cls: "primary", fn: function(){
+        var chosen = opts.querySelector("input:checked");
+        if(!chosen){ showFeedback(fb, "info", "Сначала выберите вариант."); return; }
+        if(parseInt(chosen.value, 10) === task.correct) succeed(task, fb);
+        else {
+          showFeedback(fb, "err", "Не то. Подумайте ещё раз и попробуйте другой вариант.");
+          failFeedback(fb, task);
+        }
+      } },
+    { label: "Подсказка", cls: "ghost", fn: function(){ showFeedback(fb, "info", "Подсказка: " + task.hint); } },
+    { label: "Разбор", cls: "ghost", fn: function(){ showFeedback(fb, "info", "Разбор: " + task.explanation); } }
+  ]);
+}
+
+/* --- Итоговый тест --- */
+
+function renderQuiz(app){
+  var card = document.createElement("div");
+  card.className = "card";
+  var h = document.createElement("h2");
+  h.textContent = "Итоговый тест по теме «Базовые типы данных»" + (solved.has("quiz") ? "  ✓" : "");
+  card.appendChild(h);
+  var desc = document.createElement("p");
+  desc.textContent = "Чтобы сдать тест, нужно правильно ответить минимум на " + QUIZ.passScore + " вопросов из " + QUIZ.questions.length + ".";
+  card.appendChild(desc);
+
+  QUIZ.questions.forEach(function(q, qi){
+    var qh = document.createElement("div");
+    qh.className = "qnum";
+    qh.textContent = (qi + 1) + ". " + q.q;
+    card.appendChild(qh);
+    var opts = document.createElement("div");
+    opts.className = "options";
+    q.options.forEach(function(opt, oi){
+      var label = document.createElement("label");
+      var radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = "quiz_q" + qi;
+      radio.value = String(oi);
+      label.appendChild(radio);
+      var span = document.createElement("span");
+      span.textContent = " " + opt;
+      label.appendChild(span);
+      opts.appendChild(label);
+    });
+    card.appendChild(opts);
+  });
+
+  var fb = mkFeedback(card);
+  var btn = document.createElement("button");
+  btn.className = "btn primary";
+  btn.textContent = "Проверить тест";
+  btn.onclick = function(){
+    var score = 0, wrong = [];
+    QUIZ.questions.forEach(function(q, qi){
+      var chosen = card.querySelector('input[name="quiz_q' + qi + '"]:checked');
+      if(chosen && parseInt(chosen.value, 10) === q.correct) score++;
+      else wrong.push((qi + 1) + ". " + q.q + "\nПравильный ответ: " + q.options[q.correct]);
+    });
+    if(score >= QUIZ.passScore){
+      solved.add("quiz");
+      saveSolved();
+      updateProgress();
+      showFeedback(fb, "ok", "Тест сдан! Результат: " + score + " из " + QUIZ.questions.length + ".\n\n" + (wrong.length ? "Разбор ошибок:\n" + wrong.join("\n") : "Все ответы верные!"));
+    } else {
+      showFeedback(fb, "err", "Результат: " + score + " из " + QUIZ.questions.length + ". Нужно минимум " + QUIZ.passScore + ". Разбор ошибок:\n" + wrong.join("\n") + "\n\nВернитесь к теории и попробуйте снова.");
+    }
+    updateProgress();
+  };
+  card.appendChild(btn);
+  app.appendChild(card);
+}
+
+/* --- Проверка: успех и неудача --- */
+
+function succeed(task, fb){
+  solved.add(task.id);
+  saveSolved();
+  updateProgress();
+  showFeedback(fb, "ok", "Верно! 🎉\n\n" + task.explanation);
+  updateChips();
+  var nt = nextUnsolved(task);
+  if(nt){
+    var nb = document.createElement("button");
+    nb.className = "btn ghost";
+    nb.textContent = "Следующее задание →";
+    nb.onclick = function(){ currentTaskId = nt.id; renderTrainer(); };
+    fb.parentNode.appendChild(nb);
+  }
+}
+
+function failFeedback(fb, task){
+  attempts[task.id] = (attempts[task.id] || 0) + 1;
+  if(attempts[task.id] >= 2){
+    fb.textContent += "\n\nПодсказка: " + task.hint;
+  }
+}
+
+/* --- Инициализация --- */
+
+$("resetBtn").onclick = function(){
+  if(confirm("Сбросить весь прогресс?")){
+    solved.clear();
+    saveSolved();
+    updateProgress();
+    switchTab(currentTab);
+  }
+};
+
+solved = loadSet();
+updateProgress();
+switchTab("theory");
+</script>
+</body>
+</html>
